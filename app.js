@@ -81,6 +81,32 @@ function renderResult(label, fake, real) {
   window.__lastResult = { label: topLabel, confidence: topScore, fake, real };
 }
 
+async function prepareModelWorker() {
+  if (!("serviceWorker" in navigator)) return false;
+  try {
+    await navigator.serviceWorker.register("./sw.js", { scope: "./" });
+    await navigator.serviceWorker.ready;
+    if (!navigator.serviceWorker.controller) {
+      await new Promise((resolve) => {
+        const timer = setTimeout(resolve, 12000);
+        navigator.serviceWorker.addEventListener(
+          "controllerchange",
+          () => {
+            clearTimeout(timer);
+            resolve();
+          },
+          { once: true }
+        );
+      });
+    }
+    window.__swReady = Boolean(navigator.serviceWorker.controller);
+    return window.__swReady;
+  } catch (error) {
+    console.warn("Service worker registration failed", error);
+    return false;
+  }
+}
+
 async function loadModel() {
   try {
     setStatus("Loading tokenizer and quantized model (about 67 MB)…");
@@ -168,4 +194,7 @@ textEl.addEventListener("keydown", (event) => {
   if ((event.ctrlKey || event.metaKey) && event.key === "Enter") detect();
 });
 
-loadModel();
+(async () => {
+  await prepareModelWorker();
+  await loadModel();
+})();
