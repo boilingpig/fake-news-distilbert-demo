@@ -156,6 +156,7 @@ async function detect() {
     const realScoreValue = real ? Number(real.score) : 0;
     const predicted = fakeScoreValue >= realScoreValue ? "Fake News" : "Real News";
     renderResult(predicted, fakeScoreValue, realScoreValue);
+    setStatus("Prediction complete · int8 ONNX · runs locally in your browser", "ready");
   } catch (err) {
     console.error(err);
     setStatus("Inference failed. Check the browser console.", "error");
