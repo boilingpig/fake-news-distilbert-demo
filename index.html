@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fake News Detector · DistilBERT</title>
+  <meta name="description" content="A fine-tuned DistilBERT fake-news detector running entirely in the browser.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="eyebrow">TRANSFORMER · TEXT CLASSIFICATION</div>
+      <h1>Fake News Detector <span>虚假新闻检测</span></h1>
+      <p class="lead">
+        A fine-tuned DistilBERT model that runs entirely in your browser.
+        Paste an English news headline and article, then click Detect.
+      </p>
+      <div class="badges">
+        <span class="badge">DistilBERT</span>
+        <span class="badge">Test accuracy 98.65%</span>
+        <span class="badge">On-device inference</span>
+      </div>
+    </header>
+
+    <main class="card">
+      <div class="grid">
+        <section class="input-panel">
+          <label for="news-text">News title + body</label>
+          <textarea id="news-text" spellcheck="false"
+            placeholder="Paste an English news headline and article here..."></textarea>
+          <div class="actions">
+            <button id="detect-btn" type="button" disabled>Detect</button>
+            <button id="clear-btn" type="button" class="secondary">Clear</button>
+          </div>
+          <div class="examples">
+            <div class="examples-title">Examples</div>
+            <div id="example-list"></div>
+          </div>
+        </section>
+
+        <section class="output-panel" aria-live="polite">
+          <div class="output-header">Prediction</div>
+          <div id="result" class="result empty">
+            <div class="empty-icon">📰</div>
+            <div class="empty-text">Enter a news text to get a prediction.</div>
+          </div>
+          <div id="probabilities" class="probabilities">
+            <div class="prob-row">
+              <div class="prob-label"><span>Fake News</span><span>虚假新闻</span></div>
+              <div class="bar"><div id="fake-bar" class="bar-fill fake"></div></div>
+              <div id="fake-score" class="prob-score">—</div>
+            </div>
+            <div class="prob-row">
+              <div class="prob-label"><span>Real News</span><span>真实新闻</span></div>
+              <div class="bar"><div id="real-bar" class="bar-fill real"></div></div>
+              <div id="real-score" class="prob-score">—</div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <div class="status-row">
+        <div id="status" class="status">Loading model…</div>
+        <div class="progress"><div id="progress-bar" class="progress-bar"></div></div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>
+        <strong>Course demo.</strong> The model was fine-tuned on
+        <a href="https://huggingface.co/datasets/GonzaloA/fake_news" target="_blank" rel="noreferrer">GonzaloA/fake_news</a>
+        (0 = Fake News, 1 = Real News). It runs locally with Transformers.js and a quantized ONNX model.
+        Do not use it as a fact-checking authority.
+      </p>
+      <p class="fineprint">
+        Model: distilbert-base-uncased · Quantized int8 · CPU WebAssembly · Static site hosted on GitHub Pages.
+      </p>
+    </footer>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
